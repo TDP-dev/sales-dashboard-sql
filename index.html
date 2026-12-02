@@ -14,9 +14,8 @@
 
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="https://tdp-dev.github.io">Tim Pata</a>
+    <a class="back-room" href="https://tdp-dev.github.io/?back=sales" data-back>Back to the 3D room</a>
     <nav class="top-links" aria-label="Project links">
-      <a href="https://tdp-dev.github.io">Portfolio</a>
       <a href="https://github.com/TDP-dev/sales-dashboard-sql">Code on GitHub</a>
     </nav>
   </div>
@@ -115,12 +114,38 @@
 
 <footer class="foot">
   <div class="wrap">
+    <a class="back-room" href="https://tdp-dev.github.io/?back=sales" data-back>Back to the 3D room</a>
     <p>Larkfield Surfaces is a made-up company. The customers, salespeople and numbers are sample data created by a script in the repo.</p>
     <p>Built by Tim Pata with Claude as a coding partner. <a href="https://github.com/TDP-dev/sales-dashboard-sql">See how it works on GitHub</a>.</p>
   </div>
 </footer>
 
 <div class="tip" id="tip" role="status" hidden></div>
+
+<div class="warp" aria-hidden="true"></div>
+<script>
+// Back to the portfolio: fade to the dark screen first, then load it.
+(function () {
+  var root = document.documentElement;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var simple = false;
+  try { simple = window.localStorage.getItem('tp-view') === 'simple'; } catch (e) { simple = false; }
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-back]'), function (link) {
+    // people who picked the simple view on my site don't land in the 3D room, so don't promise it
+    if (simple) { link.textContent = 'Back to portfolio'; }
+    link.addEventListener('click', function (event) {
+      if (calm || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+      event.preventDefault();
+      root.classList.add('is-leaving');
+      window.setTimeout(function () { window.location.href = link.href; }, 420);
+    });
+  });
+  // the browser's Back button can bring this page back still faded out, so undo that
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) { root.classList.remove('is-leaving'); }
+  });
+})();
+</script>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
