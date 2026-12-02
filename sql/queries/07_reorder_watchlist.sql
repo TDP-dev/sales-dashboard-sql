@@ -2,7 +2,7 @@
 -- Work out each customer's usual number of days between orders, then flag the ones who have
 -- gone at least 1.5 times that long without ordering. Biggest accounts first.
 WITH order_days AS (
-    -- A customer can have two invoices on one day. Count that as one order day.
+    -- two invoices on the same day should count as one order day
     SELECT DISTINCT customer_id, invoice_date
     FROM invoice_revenue
 ),
@@ -49,7 +49,7 @@ JOIN recent_revenue AS rr ON rr.customer_id = h.customer_id
 CROSS JOIN report_periods AS p
 WHERE JULIANDAY(p.as_of) - JULIANDAY(h.last_order_date) >= 1.5 * h.usual_gap_days
   AND JULIANDAY(p.as_of) - JULIANDAY(h.last_order_date) >= 30
-  -- Skip customers with a quote still open. They are already in a conversation with us.
+  -- skip anyone with an open quote, we're already talking to them
   AND NOT EXISTS (
       SELECT 1 FROM quotes AS q
       WHERE q.customer_id = h.customer_id AND q.status = 'Open'

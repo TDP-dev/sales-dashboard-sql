@@ -1,10 +1,10 @@
-"""Create the sample data for the dashboard.
+"""Makes the sample data for the dashboard.
 
-Everything here is made up. The company (Larkfield Surfaces), the salespeople and
-the customers do not exist. A fixed random seed means the same files come out
-every time, so the numbers on the dashboard never drift.
+All of it is fake. Larkfield Surfaces, the salespeople and the customers don't exist.
+The random seed is fixed so you get the exact same files every run, which keeps the
+numbers on the dashboard from changing.
 
-Run from the repo root:  python scripts/generate_data.py
+Run it from the repo root:  python scripts/generate_data.py
 """
 
 import csv
@@ -18,7 +18,7 @@ START = date(2024, 10, 1)
 END = date(2026, 11, 30)
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
-# Busier in spring and summer, slower around the holidays (index 0 = January).
+# Seasonality: busier in spring/summer, slow around the holidays. First number is January.
 SEASON = [0.80, 0.82, 0.95, 1.08, 1.18, 1.20, 1.12, 1.10, 1.05, 1.02, 0.90, 0.78]
 
 SALESPEOPLE = [
@@ -65,7 +65,7 @@ PRODUCTS = [
 
 CATEGORIES = ["Porcelain Tile", "Natural Stone", "Hardwood", "Luxury Vinyl", "Setting Materials"]
 
-# How much a sample helps close the quote, by category.
+# How much a sample bumps the chance of winning, by category. Stone gets the most on purpose.
 SAMPLE_LIFT = {
     "Porcelain Tile": 0.10,
     "Natural Stone": 0.17,
@@ -126,13 +126,13 @@ def make_customers(count):
         rep_id = weighted_choice(rep_pairs)
         state = random.choice(SALESPEOPLE[rep_id - 1][2])
 
-        # Most customers were already buying before the data starts. Some sign up later.
+        # most customers already existed before the data starts, the rest sign up along the way
         if random.random() < 0.80:
             since = date(random.randint(2018, 2024), random.randint(1, 11), random.randint(1, 28))
         else:
             since = START + timedelta(days=random.randint(60, 700))
 
-        # A few customers go quiet partway through. They are what the reorder list should catch.
+        # some customers stop ordering partway through. These are the ones the reorder list should catch.
         stops = None
         if random.random() < 0.16:
             stops = START + timedelta(days=random.randint(300, 775))
@@ -146,7 +146,7 @@ def make_customers(count):
             "state": state,
             "salesperson_id": rep_id,
             "customer_since": since,
-            # The rest is only used to generate activity. It is not written to the CSV.
+            # underscore fields are only for generating orders, they don't go in the CSV
             "_gap": random.uniform(low, high),
             "_size": CUSTOMER_TYPES[ctype][2] * random.lognormvariate(0, 0.45),
             "_favorites": favorites,
@@ -197,7 +197,7 @@ def main():
                 lines.append((p, quantity, price))
             amount = sum(q * pr for _, q, pr in lines)
 
-            # Sometimes the customer asks for a sample first.
+            # sometimes they ask for a sample first, which helps the win chance
             win = rep_win + win_adjust
             sample_options = [p for p, _, _ in lines if p["category"] != "Setting Materials"]
             if sample_options and random.random() < sample_chance:
@@ -226,7 +226,7 @@ def main():
             gap = random.gammavariate(4, c["_gap"] / 4) / SEASON[day.month - 1]
             day += timedelta(days=max(3, round(gap)))
 
-        # Samples that never turned into a quote.
+        # plus a few random samples that never turn into a quote
         for _ in range(weighted_choice([(0, 55), (1, 30), (2, 15)])):
             sample_day = START + timedelta(days=random.randint(0, (END - START).days))
             if sample_day >= c["customer_since"]:

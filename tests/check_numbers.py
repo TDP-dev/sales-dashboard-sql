@@ -1,10 +1,10 @@
-"""Check the SQL against a second, independent calculation.
+"""Double-checks the SQL.
 
-This script never touches the database. It reads the CSV files and works the key numbers out
-again in plain Python, then compares them with what the SQL queries produced. If a join in a
-query double-counted rows or a date window was off by a day, the two would disagree.
+This doesn't use the database at all. It reads the CSVs, works out the same numbers in
+plain Python, and compares them to what the SQL queries got. If a join double-counted
+rows or a date range was off by a day, the two wouldn't match.
 
-Run from the repo root (after build.py):  python tests/check_numbers.py
+Run it from the repo root after build.py:  python tests/check_numbers.py
 """
 
 import csv
@@ -79,7 +79,7 @@ def main():
     check("months add up to the headline", sum(r["revenue"] for r in sql["monthly_revenue"]["rows"]),
           head["current"]["revenue"])
 
-    # 3. Salespeople and 4. categories each add back up to total revenue
+    # 3 and 4. Salespeople and categories. Each should also add back up to total revenue.
     by_rep = defaultdict(float)
     for i in current:
         by_rep[i["quote"]["salesperson_id"]] += i["revenue"]
@@ -128,7 +128,7 @@ def main():
         check(f"{row['category']} win rate with sample", round(100 * t[1] / t[0], 1), row["win_rate_with_sample_pct"])
         check(f"{row['category']} win rate without", round(100 * t[3] / t[2], 1), row["win_rate_without_sample_pct"])
 
-    # 7. Reorder list: rebuild the whole list and compare customer by customer
+    # 7. Reorder list: build the whole list again and compare it customer by customer
     order_days = defaultdict(set)
     for i in invoices:
         order_days[i["quote"]["customer_id"]].add(i["date"])

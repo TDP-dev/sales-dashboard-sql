@@ -1,5 +1,5 @@
-/* Draws the dashboard from window.DASHBOARD (made by build.py).
-   The SQL does the math. This file only formats numbers and draws them. */
+/* Draws the dashboard from window.DASHBOARD (data.js, which build.py writes).
+   All the math happens in the SQL. This file just formats the results and draws them. */
 
 (function () {
   'use strict';
@@ -12,7 +12,7 @@
 
   function rows(name) { return DATA.queries[name].rows; }
 
-  // ---------- Small helpers ----------
+  // ---------- Helpers ----------
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -164,7 +164,7 @@
         'Use the left and right arrow keys to read each month.'
     });
 
-    // Gridlines and y labels
+    // gridlines + y axis labels
     for (var v = 0; v <= yMax; v += step) {
       svg.appendChild(svgEl('line', { x1: pad.left, x2: width - pad.right, y1: y(v), y2: y(v), 'class': 'grid-line' }));
       var label = svgEl('text', { x: pad.left - 10, y: y(v) + 4, 'text-anchor': 'end', 'class': 'axis-text' });
@@ -172,7 +172,7 @@
       svg.appendChild(label);
     }
 
-    // X labels: month, with the year on a second line under the first month and each January
+    // x axis: month names, with the year underneath the first month and each January
     data.forEach(function (d, i) {
       if (narrow && i % 2 === 1) return;
       var parts = d.month.split('-');
@@ -198,7 +198,7 @@
     svg.appendChild(svgEl('path', { d: path('revenue_year_ago'), fill: 'none', stroke: COMPARE, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
     svg.appendChild(svgEl('path', { d: path('revenue'), fill: 'none', stroke: MAIN, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
 
-    // Label only the best month. The axis and the hover readout carry the rest.
+    // only label the best month, the rest you can get from hovering
     var best = 0;
     data.forEach(function (d, i) { if (d.revenue > data[best].revenue) best = i; });
     svg.appendChild(svgEl('circle', { cx: x(best), cy: y(data[best].revenue), r: 4, fill: MAIN, stroke: SURFACE, 'stroke-width': 2 }));
@@ -206,7 +206,7 @@
     bestLabel.textContent = shortDollars(data[best].revenue);
     svg.appendChild(bestLabel);
 
-    // Hover layer: a hairline that snaps to the nearest month, plus one readout for both lines
+    // hover: vertical line snaps to the nearest month and one tooltip shows both years
     var cross = svgEl('line', { y1: pad.top, y2: pad.top + innerH, 'class': 'cross', visibility: 'hidden' });
     var dotNow = svgEl('circle', { r: 4.5, fill: MAIN, stroke: SURFACE, 'stroke-width': 2, visibility: 'hidden' });
     var dotThen = svgEl('circle', { r: 4.5, fill: COMPARE, stroke: SURFACE, 'stroke-width': 2, visibility: 'hidden' });
@@ -383,7 +383,7 @@
       [[d.win_rate_with_sample_pct, '', d.quotes_with_sample], [d.win_rate_without_sample_pct, 'compare', d.quotes_without_sample]].forEach(function (pair) {
         var line = el('span', 'bar-line');
         var bar = el('span', 'bar' + (pair[1] ? ' ' + pair[1] : ''));
-        bar.style.width = (pair[0] * 0.8).toFixed(1) + '%';   // 0.8 leaves room for the label at the tip
+        bar.style.width = (pair[0] * 0.8).toFixed(1) + '%';   // x0.8 so the label fits at the end of the bar
         line.appendChild(bar);
         var value = el('span', 'bar-value');
         value.appendChild(el('span', 'strong', percent(pair[0])));
@@ -541,7 +541,7 @@
   }
 
   function colorSql(sql) {
-    // The SQL text comes from this repo's own files. It is escaped first, then tagged.
+    // quick and dirty SQL coloring. Escape the text first, then wrap keywords/strings/comments.
     return sql.split('\n').map(function (line) {
       var at = line.indexOf('--');
       var code = at === -1 ? line : line.slice(0, at);
@@ -577,7 +577,7 @@
     });
   }
 
-  // ---------- Go ----------
+  // ---------- Run everything ----------
 
   drawNote();
   drawTiles();
@@ -593,7 +593,7 @@
   var resizeTimer;
   var lastWidth = window.innerWidth;
   window.addEventListener('resize', function () {
-    if (window.innerWidth === lastWidth) return;   // phones fire resize when the address bar hides
+    if (window.innerWidth === lastWidth) return;   // phones fire resize when the address bar hides, ignore those
     lastWidth = window.innerWidth;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () { hideTip(); drawTrend(); }, 120);

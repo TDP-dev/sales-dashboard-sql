@@ -1,11 +1,11 @@
-"""Build the database and refresh the dashboard's numbers.
+"""Builds the database and updates the numbers on the dashboard.
 
-1. Loads the CSV files in data/ into a SQLite database (sales.db).
-2. Runs every query in sql/queries/.
-3. Saves the results, together with the SQL text, to data.js for the web page to draw.
+1. Loads the CSV files in data/ into SQLite (sales.db)
+2. Runs every query in sql/queries/
+3. Saves the results plus the SQL text to data.js, which the web page reads
 
-Run from the repo root:  python build.py
-Only the Python standard library is needed.
+Run it from the repo root:  python build.py
+No installs needed, it only uses what comes with Python.
 """
 
 import csv
@@ -14,7 +14,7 @@ import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-AS_OF = "2026-11-30"  # last day of data in the sample files
+AS_OF = "2026-11-30"  # last day in the sample data. All the "last 12 months" math counts back from here.
 TABLES = ["salespeople", "customers", "products", "quotes", "quote_lines", "invoices", "sample_requests"]
 
 

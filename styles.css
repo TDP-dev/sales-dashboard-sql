@@ -1,10 +1,10 @@
-/* Sales dashboard. Same black-to-blue world as tdp-dev.github.io.
-   Layout: each business question is a row. The question and its one-line answer sit on the
-   left, the chart on the right, and the SQL folds open underneath. Hairlines separate rows. */
+/* Sales dashboard styles. Same black and blue look as my portfolio site.
+   Each question is a row: question + short answer on the left, chart on the right,
+   and the SQL opens up underneath. */
 
 :root {
   --black: #02040A;
-  --surface: #05122B;          /* what chart marks sit on, used for gaps and rings */
+  --surface: #05122B;          /* background color behind the charts (used for the ring around dots) */
   --raised: #0B1D42;
   --ink: #EEF3FB;
   --soft: #C6D2E4;
@@ -14,8 +14,8 @@
   --blue: #2F6BFF;
   --sky: #7DB8FF;
 
-  --series-main: #4C8DFF;      /* the thing being measured */
-  --series-compare: #8793AB;   /* what it is compared against */
+  --series-main: #4C8DFF;      /* main color: the thing being measured */
+  --series-compare: #8793AB;   /* gray: whatever it's being compared to */
   --good: #0AAC23;
   --bad: #EB6263;
 
@@ -172,7 +172,7 @@ select {
 }
 .more:hover { background: rgba(140, 175, 255, 0.10); }
 
-/* ---------- Fold-outs: table view and SQL ---------- */
+/* ---------- "Show as a table" and "Show the SQL" ---------- */
 
 details { margin-top: 16px; }
 summary {

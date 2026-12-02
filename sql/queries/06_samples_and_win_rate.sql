@@ -2,7 +2,7 @@
 -- customer asked for a sample in that category during the 30 days before the quote,
 -- against quotes where they did not. Setting materials are left out: nobody samples grout.
 WITH quote_categories AS (
-    -- One row per quote and category on it. Only quotes with an answer, from the last 12 months.
+    -- one row per quote per category on it (answered quotes from the last 12 months only)
     SELECT DISTINCT
         q.quote_id,
         q.customer_id,

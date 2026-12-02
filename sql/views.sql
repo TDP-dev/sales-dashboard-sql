@@ -1,4 +1,4 @@
--- Views that the report queries share, so the join logic is written once.
+-- Views the report queries share, so I only had to write these joins once.
 
 -- Dollar amount of each quote.
 CREATE VIEW quote_totals AS
@@ -13,7 +13,7 @@ FROM quotes AS q
 JOIN quote_lines AS ql ON ql.quote_id = q.quote_id
 GROUP BY q.quote_id;
 
--- One row per invoice with its revenue. An invoice is what counts as an order.
+-- One row per invoice with its revenue. An invoice = an order.
 CREATE VIEW invoice_revenue AS
 SELECT
     i.invoice_id,
@@ -25,7 +25,7 @@ SELECT
 FROM invoices AS i
 JOIN quote_totals AS qt ON qt.quote_id = i.quote_id;
 
--- The two 12-month windows every query compares: the latest 12 months and the 12 before that.
+-- The two periods the queries compare: the latest 12 months and the 12 before that.
 CREATE VIEW report_periods AS
 SELECT
     as_of,

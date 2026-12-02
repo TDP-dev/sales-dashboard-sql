@@ -18,7 +18,7 @@ order_stats AS (
     GROUP BY period
 ),
 quote_stats AS (
-    -- Win rate only counts quotes with an answer. Open quotes are left out.
+    -- win rate only counts quotes that got an answer, open ones are left out
     SELECT
         CASE WHEN q.quote_date > p.current_start THEN 'current' ELSE 'prior' END AS period,
         COUNT(*)                                             AS quotes_decided,

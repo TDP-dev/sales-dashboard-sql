@@ -1,6 +1,6 @@
 -- Tables for the sample sales database.
--- A quote goes to a customer. If the customer says yes, the quote is billed with an invoice.
--- Line items live on the quote, so an invoice's revenue comes from its quote's lines.
+-- How it fits together: a customer gets a quote. If they say yes, the quote gets an invoice.
+-- Line items are stored on the quote, so an invoice's revenue = its quote's lines added up.
 
 CREATE TABLE salespeople (
     salesperson_id   INTEGER PRIMARY KEY,
@@ -54,7 +54,7 @@ CREATE TABLE sample_requests (
     request_date TEXT NOT NULL
 );
 
--- One row holding the date the report is "as of", so every query agrees on what "today" is.
+-- Just one row: the "as of" date for the report, so every query uses the same "today".
 CREATE TABLE report_settings (
     as_of TEXT NOT NULL
 );
