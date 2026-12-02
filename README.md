@@ -100,6 +100,6 @@ tests/check_numbers.py           independent check of the SQL
 ## Built with
 
 SQLite, Python (standard library only), and plain HTML, CSS and JavaScript. The charts are
-drawn by hand in SVG and CSS. I built this with Claude as a coding partner.
+drawn by hand in SVG and CSS.
 
 More of my work: [tdp-dev.github.io](https://tdp-dev.github.io)
