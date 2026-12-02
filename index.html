@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales dashboard built on SQL | Tim Pata</title>
+<meta name="description" content="A sales dashboard where every number comes from a SQL query you can read. Sample data, built by Tim Pata.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="https://tdp-dev.github.io">Tim Pata</a>
+    <nav class="top-links" aria-label="Project links">
+      <a href="https://tdp-dev.github.io">Portfolio</a>
+      <a href="https://github.com/TDP-dev/sales-dashboard-sql">Code on GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="intro">
+    <h1>Sales dashboard built on SQL</h1>
+    <p class="lead">Every number on this page comes from a SQL query run against a small sales database. Open “Show the SQL” under any chart to read the query behind it.</p>
+    <p class="note" id="data-note"></p>
+  </section>
+
+  <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+  <div class="sql-slot" data-sql="headline_numbers"></div>
+
+  <section class="question" id="q-trend">
+    <div class="q-text">
+      <h2>How is revenue trending?</h2>
+      <p class="takeaway" data-takeaway="trend"></p>
+    </div>
+    <div class="q-body">
+      <div class="legend" id="trend-legend"></div>
+      <div class="chart" id="trend-chart"></div>
+      <details class="fold">
+        <summary>Show as a table</summary>
+        <div class="table-scroll" id="trend-table"></div>
+      </details>
+      <div class="sql-slot" data-sql="monthly_revenue"></div>
+    </div>
+  </section>
+
+  <section class="question" id="q-reps">
+    <div class="q-text">
+      <h2>Who is selling the most?</h2>
+      <p class="takeaway" data-takeaway="reps"></p>
+    </div>
+    <div class="q-body">
+      <div id="reps-chart"></div>
+      <div class="sql-slot" data-sql="salespeople"></div>
+    </div>
+  </section>
+
+  <section class="question" id="q-categories">
+    <div class="q-text">
+      <h2>What are customers buying?</h2>
+      <p class="takeaway" data-takeaway="categories"></p>
+    </div>
+    <div class="q-body">
+      <div id="categories-chart"></div>
+      <div class="sql-slot" data-sql="product_categories"></div>
+    </div>
+  </section>
+
+  <section class="question" id="q-samples">
+    <div class="q-text">
+      <h2>Do samples help win quotes?</h2>
+      <p class="takeaway" data-takeaway="samples"></p>
+    </div>
+    <div class="q-body">
+      <div class="legend" id="samples-legend"></div>
+      <div id="samples-chart"></div>
+      <div class="sql-slot" data-sql="samples_and_win_rate"></div>
+    </div>
+  </section>
+
+  <section class="question" id="q-customers">
+    <div class="q-text">
+      <h2>Who are the biggest customers?</h2>
+      <p class="takeaway" data-takeaway="customers"></p>
+    </div>
+    <div class="q-body">
+      <div class="table-scroll" id="customers-table"></div>
+      <div class="sql-slot" data-sql="top_customers"></div>
+    </div>
+  </section>
+
+  <section class="question" id="q-reorder">
+    <div class="q-text">
+      <h2>Who is overdue for an order?</h2>
+      <p class="takeaway" data-takeaway="reorder"></p>
+    </div>
+    <div class="q-body">
+      <div class="controls">
+        <label for="rep-filter">Salesperson</label>
+        <select id="rep-filter"></select>
+        <span class="controls-count" id="reorder-count" aria-live="polite"></span>
+      </div>
+      <div class="table-scroll" id="reorder-table"></div>
+      <button class="more" id="reorder-more" type="button" hidden></button>
+      <div class="sql-slot" data-sql="reorder_watchlist"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Larkfield Surfaces is a made-up company. The customers, salespeople and numbers are sample data created by a script in the repo.</p>
+    <p>Built by Tim Pata with Claude as a coding partner. <a href="https://github.com/TDP-dev/sales-dashboard-sql">See how it works on GitHub</a>.</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
